@@ -43,12 +43,8 @@ function getPropName (attr, context) {
 }
 
 function getJSXTagName (jsxNode) {
-  switch (jsxNode.type) {
-    case 'JSXIdentifier':
-      return jsxNode.name
-    default:
-      return jsxNode.name.name
-  }
+  const name = jsxNode.type === 'JSXOpeningElement' ? jsxNode.name : jsxNode
+  return getPropIdentifier(name)
 }
 
 function isCustomHTMLElement (node) {

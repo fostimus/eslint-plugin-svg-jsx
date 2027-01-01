@@ -20,6 +20,20 @@ ruleTester.run('camel-case-colon', rule, {
   ],
   invalid: [
     {
+      code: '<UI.Menu.Item xlink:href="#icon" />',
+      output: '<UI.Menu.Item xlinkHref="#icon" />',
+      errors: [
+        {
+          messageId: 'fixableProp',
+          data: {
+            propName: 'xlink:href',
+            tagName: 'UI.Menu.Item',
+            fixableCharacter: ':',
+          },
+        },
+      ],
+    },
+    {
       code: '<svg xmlns:xlink="http://www.w3.org/1999/xlink" />',
       output: '<svg xmlnsXlink="http://www.w3.org/1999/xlink" />',
       errors: [{ messageId: 'fixableProp' }],
