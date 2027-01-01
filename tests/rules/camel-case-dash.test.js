@@ -21,6 +21,20 @@ ruleTester.run('camel-case-dash', rule, {
   ],
   invalid: [
     {
+      code: '<Menu.Item stroke-width="2" />',
+      output: '<Menu.Item strokeWidth="2" />',
+      errors: [
+        {
+          messageId: 'fixableProp',
+          data: {
+            propName: 'stroke-width',
+            tagName: 'Menu.Item',
+            fixableCharacter: '-',
+          },
+        },
+      ],
+    },
+    {
       code: '<svg clip-path="url(#clip)" />',
       output: '<svg clipPath="url(#clip)" />',
       errors: [{ messageId: 'fixableProp' }],
